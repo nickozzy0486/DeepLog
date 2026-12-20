@@ -18,3 +18,12 @@ article h1 {font-size:54px}
 article section {border-top:1px solid #295465}
 input,textarea {display:block;width:100%;margin:4px 0 14px;background:#092533;border:1px solid #336171;padding:10px;border-radius:7px;color:inherit;font:inherit;color-scheme:dark}
 @media(max-width:720px){main {display:block;padding-top:48px} svg {width:100%} nav {font-size:14px}}
+[v-cloak], [role=alert]:empty {display:none}
+.stats {display:flex;justify-content:space-between;font-weight:bold;font-size:clamp(16px,4vw,26px)}
+.stats small {display:block;letter-spacing:1px;font-size:11px;text-transform:uppercase}
+article section, form {padding:22px 0;overflow-wrap:anywhere}
+form {background:#092533;padding:24px;border-radius:16px;margin:18px 0}
+h2 {margin:0 0 12px}
+button {border:1px solid #336171;background:transparent;color:#5be6ce;border-radius:8px;padding:9px 14px;cursor:pointer}
+button:hover {border-color:#5be6ce}
+[role=alert] {color:#ffbf99}

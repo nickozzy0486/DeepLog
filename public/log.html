@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/style.css">
+<title>DeepLog · dives</title>
+<article id="journal" v-cloak>
+<small>DEEPLOG / FIELD JOURNAL</small>
+<h1>Dive log</h1>
+<p role="alert">{{ error }}</p>
+<section class="stats">
+<div>{{ dives.length }}<small>Dives</small></div>
+<div>{{ deepest }} m<small>Max depth</small></div>
+<div>{{ total }} min<small>Underwater</small></div>
+</section>
+<form id="new" @submit.prevent="save">
+<h2>{{ draft.id ? 'Edit dive' : 'New dive' }}</h2>
+<label>Site<input required maxlength="100" v-model.trim="draft.site"></label>
+<label>Date<input required type="date" v-model="draft.date"></label>
+<label>Maximum depth (m)<input required type="number" min="0.1" step="0.1" v-model="draft.depthMeters"></label>
+<label>Duration (minutes)<input required type="number" min="1" v-model="draft.minutes"></label>
+<label>Marine life and notes<textarea maxlength="1500" v-model="draft.notes"></textarea></label>
+<button class="button">{{ draft.id ? 'Save changes' : 'Add dive' }}</button>
+<button v-if="draft.id" type="button" @click="draft={}">Cancel</button>
+</form>
+<h2>History</h2>
+<p v-if="!dives.length">No dives recorded yet.</p>
+<section v-for="d in dives" :key="d.id">
+<h2>{{ d.site }}</h2>{{ d.date }} · {{ d.depthMeters }} m · {{ d.minutes }} min
+<p>{{ d.notes }}</p>
+<div><button @click="edit(d)">Edit</button> <button @click="remove(d)">Delete</button></div>
+</section>
+</article>
+<script src="/vue.js"></script>
+<script src="/journal.js"></script>
+</html>

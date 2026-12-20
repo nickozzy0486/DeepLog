@@ -1,1 +1,1 @@
-{"name":"deeplog","version":"1.0.0","private":true,"scripts":{"start":"node server.js","test":"node --test"},"dependencies":{"express":"^5.3.0"}}
+{"name":"deeplog","version":"1.0.0","private":true,"scripts":{"start":"node server.js","test":"node --test"},"dependencies":{"express":"^5.3.0","vue":"^3.5.48"}}
