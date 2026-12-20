@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/style.css">
+<title>DeepLog · home</title>
+<nav><a href="/">≋ DeepLog</a><a href="/dives">Dive log</a><a href="/dives/new">+ New dive</a></nav>
+<main>
+<section>
+<small>SCUBA DIVING JOURNAL</small>
+<h1>Below the<br><em>surface.</em></h1>
+<p>Keep track of the places you dive, the depths you reach and the life you encounter.</p>
+<a class="button" href="/dives/new">Preview a dive ↗</a>
+</section>
+<svg viewBox="0 0 540 460" role="img" aria-label="Spotted whale shark swimming through depth contours">
+<defs>
+<linearGradient id="sea" x2="0" y2="1"><stop stop-color="#47cfc6"/><stop offset="1" stop-color="#124360"/></linearGradient>
+<pattern id="spots" width="33" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(9)">
+<circle cx="6" cy="6" r="3" fill="#c1f7e4"/><circle cx="23" cy="18" r="2.4" fill="#c1f7e4"/>
+<path d="M0 12H33M14 0V26" stroke="#adfcec" opacity=".27"/>
+</pattern>
+<path id="body" d="M34 209 Q53 153 200 161 Q235 151 263 97 Q282 115 284 179 Q365 218 425 215 Q463 198 506 116 Q499 195 456 235 L497 300 Q460 287 423 253 Q362 247 302 264 Q202 296 83 261 Q22 241 34 209"/>
+</defs>
+<g fill="none" stroke="#52d8cc" opacity=".22">
+<circle cx="265" cy="230" r="210"/><circle cx="265" cy="230" r="183" stroke-dasharray="2 6"/><circle cx="265" cy="230" r="144"/>
+</g>
+<g transform="rotate(-16 270 230)">
+<use href="#body" fill="url(#sea)"/><use href="#body" fill="url(#spots)"/>
+<path fill="#b3e5db" d="M33 220 Q105 266 303 253 Q172 300 67 256 Q35 242 33 220"/>
+<path id="fin" fill="url(#sea)" d="M145 238 Q203 330 295 347 L223 237Z"/>
+<use href="#fin" fill="url(#spots)"/>
+<circle cx="69" cy="215" r="6" stroke="#98fff1" fill="#031b2d"/>
+<path d="M34 220L55 226M119 204q-9 16 2 30M129 204q-9 16 2 30M139 204q-9 16 2 30M149 204q-9 16 2 30" fill="none" stroke="#093850" stroke-width="3"/>
+</g></svg>
+</main></html>
