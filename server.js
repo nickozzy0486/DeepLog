@@ -1,3 +1,4 @@
+const database = require("./db")
 const express = require('express')
 const app = express()
 const port = process.env.PORT || 3000
@@ -18,7 +19,18 @@ app.use((err,req,res,next) => {
   res.status(500).json({ error: 'Server error' })
 })
 
-if (require.main === module) {
-  app.listen(port, () => console.log(`DeepLog running at http://localhost:${port}`))
+async function start() {
+  app.locals.db = await database.connect()
+  const server = app.listen(Number(port),'127.0.0.1', () => console.log(`DeepLog running at http://localhost:${port}`))
+  function stop() {
+    server.close(() => database.close())
+  }
+  process.once('SIGINT',stop)
+  process.once('SIGTERM',stop)
 }
+if (require.main === module) start().catch(async () => {
+  console.error('Startup failed. Check MongoDB settings and the local data directory.')
+  await database.close()
+  process.exitCode = 1
+})
 module.exports = app

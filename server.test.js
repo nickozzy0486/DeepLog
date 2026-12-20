@@ -3,6 +3,9 @@ const assert = require('node:assert/strict')
 const app = require('./server')
 
 test('DeepLog API', async t => {
+  const db = require("./db")
+  app.locals.db = await db.connect(true)
+  t.after(db.close)
   const server = app.listen(0)
   t.after(() => server.close())
   const base = 'http://localhost:' + server.address().port
@@ -20,8 +23,11 @@ test('DeepLog API', async t => {
     return value
   }
   const dive = { site:'Reef', date:'2026-03-12', depthMeters:12, minutes:32 }
+  await api("POST","dives",400,{...dive,site:{$ne:null}})
+  await api("POST","dives",400,{})
   const created = await api('POST','dives',201,dive)
   const path = 'dives/' + created.id
+  await api("PUT",path,400,{...dive,minutes:"42"})
   assert.deepEqual(await api('GET',path,200),created)
   assert.ok((await api('GET','dives',200)).some(d => d.id === created.id))
   await api('PUT',path,200,{...dive, minutes:40})
