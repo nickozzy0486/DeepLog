@@ -4,6 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="/style.css">
 <title>DeepLog · dives</title>
+<nav><a href="/">≋ DeepLog</a><a href="/dives">Dive log</a><a href="/dives#account">Account</a></nav>
 <article id="journal" v-cloak>
 <small>DEEPLOG / FIELD JOURNAL</small>
 <h1>Dive log</h1>
@@ -13,7 +14,18 @@
 <div>{{ deepest }} m<small>Max depth</small></div>
 <div>{{ total }} min<small>Underwater</small></div>
 </section>
-<form id="new" @submit.prevent="save">
+<div id="account" v-if="user">
+<p>{{ user.username }} · {{ user.role }} <button @click="logout">Sign out</button></p>
+<p v-if="!admin">Member access is read-only.</p>
+</div>
+<form id="account" v-else @submit.prevent="authenticate">
+<h2>{{ registering ? 'Create member account' : 'Sign in' }}</h2>
+<label>Username<input required autocomplete="username" v-model.trim="username"></label>
+<label>Password (12–128 characters)<input required type="password" minlength="12" maxlength="128" :autocomplete="registering ? 'new-password' : 'current-password'" v-model="password"></label>
+<button class="button">{{ registering ? 'Register' : 'Sign in' }}</button>
+<button type="button" @click="registering=!registering">{{ registering ? 'Back to login' : 'Create account' }}</button>
+</form>
+<form v-if="admin" id="new" @submit.prevent="save">
 <h2>{{ draft.id ? 'Edit dive' : 'New dive' }}</h2>
 <label>Site<input required maxlength="100" v-model.trim="draft.site"></label>
 <label>Date<input required type="date" v-model="draft.date"></label>
@@ -28,7 +40,7 @@
 <section v-for="d in dives" :key="d.id">
 <h2>{{ d.site }}</h2>{{ d.date }} · {{ d.depthMeters }} m · {{ d.minutes }} min
 <p>{{ d.notes }}</p>
-<div><button @click="edit(d)">Edit</button> <button @click="remove(d)">Delete</button></div>
+<div v-if="admin"><button @click="edit(d)">Edit</button> <button @click="remove(d)">Delete</button></div>
 </section>
 </article>
 <script src="/vue.js"></script>

@@ -1,3 +1,4 @@
+const {admin} = require("./auth")
 const router = require('express').Router()
 const { randomUUID } = require('node:crypto')
 function missing(res) {
@@ -38,18 +39,18 @@ router.get('/:id', async (req,res) => {
   if (!dive) return missing(res)
   res.json(display(dive))
 })
-router.post('/', validate, async (req,res) => {
+router.post('/', admin, validate, async (req,res) => {
   const dive = {_id:randomUUID(), ...req.dive}
   await req.dives.insertOne(dive)
   res.status(201).json(display(dive))
 })
-router.put('/:id', validate, async (req,res) => {
+router.put('/:id', admin, validate, async (req,res) => {
   const id = req.params.id
   const result = await req.dives.replaceOne({_id:id},req.dive)
   if (!result.matchedCount) return missing(res)
   res.json({id,...req.dive})
 })
-router.delete('/:id', async (req,res) => {
+router.delete('/:id', admin, async (req,res) => {
   const result = await req.dives.deleteOne({_id:req.params.id})
   if (!result.deletedCount) return missing(res)
   res.sendStatus(204)

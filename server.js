@@ -12,6 +12,12 @@ app.use(express.static(__dirname + '/public'))
 app.get('/vue.js', (req,res) => res.sendFile(require.resolve('vue/dist/vue.global.prod.js')))
 app.get('/dives', (req,res) => res.sendFile(__dirname + '/public/log.html'))
 app.get('/dives/new', (req,res) => res.redirect('/dives#new'))
+const auth = require('./auth')
+app.use('/api', (req,res,next) => {
+  res.set('Cache-Control','no-store')
+  app.locals.sessions(req,res,next)
+})
+app.use('/api/auth', auth.router)
 app.use('/api/dives', require('./dives'))
 app.use((req,res) => res.status(404).json({ error: 'Page not found' }))
 app.use((err,req,res,next) => {
@@ -21,6 +27,7 @@ app.use((err,req,res,next) => {
 
 async function start() {
   app.locals.db = await database.connect()
+  app.locals.sessions = auth.sessions(app.locals.db)
   const server = app.listen(Number(port),'127.0.0.1', () => console.log(`DeepLog running at http://localhost:${port}`))
   function stop() {
     server.close(() => database.close())
