@@ -2,9 +2,18 @@
 
 DeepLog is a scuba diving journal. The main collection is **dives**. Each dive has a location, date, maximum depth in meters, time underwater in minutes and optional notes about what you saw.
 
+## MongoDB
+
+MongoDB is helpful
+ because I can keep everything about one dive in a single document. The fields line up with the JSON that the journal sends to Express, so there’s very little to convert when saving a dive. I also like that I could add a field like water temperature later without having to update every old dive.
+
 ## How to run it
 
-Install Node.js 22.13 or newer with npm. Open a terminal in the DeepLog folder and run these commands in order. You'll need internet the first time to download the dependencies and MongoDB.
+Install Node.js 22.13 or newer with npm. DeepLog downloads and starts MongoDB automatically and stores your data in `.data/` between runs. You'll need internet for the first setup.
+
+For the default setup, leave `MONGODB_URI` blank. To use your own MongoDB database, copy `.env.example` to `.env` and set `MONGODB_URI` to your connection string including the database name before seeding. Keep `.env` private.
+
+Open a terminal in the DeepLog folder and run these commands in order.
 
 ```sh
 npm ci
